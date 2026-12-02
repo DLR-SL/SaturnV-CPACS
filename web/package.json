@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "models": "node scripts/convert-models.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },
@@ -12,6 +13,10 @@
     "three": "^0.180.0"
   },
   "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
     "vite": "^7.1.0"
   }
 }

@@ -108,7 +108,9 @@ jobs:
           cache-dependency-path: web/package-lock.json
 
       # Vite copies web/public/ verbatim into dist/, so the models have to be
-      # in place before the build runs.
+      # in place before the build runs. `npm run models` converts the STL files
+      # into Meshopt-compressed GLB files (77 MB -> ~7 MB download), which the
+      # viewer loads; the STL files are published alongside for downloads.
       - uses: actions/download-artifact@v4
         with:
           name: models
@@ -120,6 +122,7 @@ jobs:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
           npm ci
+          npm run models
           npm run build
           du -sh dist
 

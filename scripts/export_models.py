@@ -8,6 +8,8 @@ TiGL's STL exporter.
 
 GLB would be the better web format, but the OCCT shipped with TiGL is built
 without RapidJSON, so RWGltf_CafWriter is unavailable in this environment.
+The web build converts the STL files afterwards instead
+(web/scripts/convert-models.mjs).
 
 Duct cutouts are switched on explicitly: TiGL builds every component without
 them by default, so the S-IC LOX suction line tunnels would be missing from the
