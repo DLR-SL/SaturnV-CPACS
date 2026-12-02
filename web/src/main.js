@@ -76,7 +76,8 @@ const MATERIAL_PRESETS = {
   genericSystem: { color: 0x9aa3ad, metalness: 0.8, roughness: 0.28 },
   wing: { color: 0xd8dce2, metalness: 0.55, roughness: 0.38 },
   enginePylon: { color: 0xb9c0c9, metalness: 0.6, roughness: 0.35 },
-  baffle: { color: 0xe0913c, metalness: 0.3, roughness: 0.55 }
+  baffle: { color: 0xe0913c, metalness: 0.3, roughness: 0.55 },
+  seatModule: { color: 0xc9b27c, metalness: 0.1, roughness: 0.7 }
 }
 
 // Categories exported as open surfaces rather than closed solids. They get no

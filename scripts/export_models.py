@@ -69,6 +69,9 @@ CATEGORIES: dict[str, dict] = {
         "opacity": 1.0,
         "color": "#e0913c",
     },
+    # Seat modules of decks (the Apollo crew couches). Deck components are
+    # CTiglRelativelyPositionedComponents and register with the UID manager.
+    "seatModule": {"xpath": "//decks/deck/seatModules/seatModule", "opacity": 1.0, "color": None},
 }
 
 
