@@ -5,6 +5,7 @@
 //   fuelTanks (vessels)           -> drawComponentByUID(<fuelTank uID>)
 //   systems   (genericSystems)    -> drawSystems()
 //   decks     (seatModules)       -> drawComponentByUID(<seatModule uID>)
+//   fuselage walls (wallSegments) -> drawComponentByUID(<wallSegment uID>)
 //
 // drawConfiguration() only covers TIGL_COMPONENT_FUSELAGE/WING/ROTOR/PYLON/
 // NACELLE/EXTERNAL_OBJECT. Tanks (TIGL_COMPONENT_TANK) and genericSystems are
@@ -46,6 +47,12 @@ var SEAT_MODULES = [
     "cm_couchRight"
 ];
 
+// Walls of fuselage structures (crossbeam of the S-II thrust cone).
+var FUSELAGE_WALLS = [
+    "s-ii_thrustCone_crossbeam1",
+    "s-ii_thrustCone_crossbeam2"
+];
+
 function draw(uid) {
     try {
         app.getDocument().drawComponentByUID(uid);
@@ -85,6 +92,12 @@ if (SHOW_SYSTEMS) {
 if (SHOW_DECKS) {
     for (var k = 0; k < SEAT_MODULES.length; k++) {
         draw(SEAT_MODULES[k]);
+    }
+}
+
+if (SHOW_STRUCTURE) {
+    for (var w = 0; w < FUSELAGE_WALLS.length; w++) {
+        draw(FUSELAGE_WALLS[w]);
     }
 }
 
