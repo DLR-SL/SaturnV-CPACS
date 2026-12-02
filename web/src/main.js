@@ -1,6 +1,8 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { STLLoader } from 'three/addons/loaders/STLLoader.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
 const container = document.getElementById('app')
@@ -57,7 +59,11 @@ scene.add(rimLight)
 const fillLight = new THREE.HemisphereLight(0xbdd4f0, 0x2a3038, 1.4)
 scene.add(fillLight)
 
-const loader = new STLLoader()
+// The CI converts every STL into a Meshopt-compressed GLB (web/scripts/
+// convert-models.mjs) and records it as entry.glb. The STL path remains as a
+// fallback for a local export that has not been converted yet.
+const gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+const stlLoader = new STLLoader()
 const base = import.meta.env.BASE_URL
 const modelRoot = new THREE.Group()
 // CPACS puts the launcher axis on z, three.js uses y as up.
@@ -114,20 +120,40 @@ function setGroupTransparency(category, transparency) {
 // from the mid-point, so the stages pull apart symmetrically.
 function updateExplode() {
   for (const comp of components.values()) {
-    comp.mesh.position.z = (comp.axialOffset ?? 0) * explodeFactor
+    comp.object.position.z = (comp.axialOffset ?? 0) * explodeFactor
   }
 }
 
-async function loadComponent(entry) {
-  const geometry = await loader.loadAsync(`${base}models/${entry.file}`)
+// Returns the object to place in modelRoot and the mesh inside it.
+async function loadGeometry(entry) {
+  if (entry.glb) {
+    // The positions are quantized (KHR_mesh_quantization): the mesh node
+    // carries the scale and offset back to CPACS coordinates, so the GLB
+    // scene, not the mesh, is what gets placed and moved. The quantized
+    // attributes stay on the GPU as they are, at a third of the float size.
+    const gltf = await gltfLoader.loadAsync(`${base}models/${entry.glb}`)
+    let mesh
+    gltf.scene.traverse((o) => {
+      if (o.isMesh) mesh = o
+    })
+    if (!mesh) throw new Error(`${entry.glb} contains no mesh`)
+    mesh.material.dispose()
+    return { object: gltf.scene, mesh }
+  }
+  const geometry = await stlLoader.loadAsync(`${base}models/${entry.file}`)
   // No computeVertexNormals(): STLLoader already provides the normal attribute,
   // and STL geometry is never indexed, so the call would only recompute the
   // very same face normals.
-  geometry.computeBoundingBox()
+  const mesh = new THREE.Mesh(geometry)
+  return { object: mesh, mesh }
+}
+
+async function loadComponent(entry) {
+  const { object, mesh } = await loadGeometry(entry)
   // Without this three.js derives the culling sphere lazily from the bounding
   // box, which overestimates it for the long, thin stage shells and can cull a
   // component that is still partly on screen.
-  geometry.computeBoundingSphere()
+  mesh.geometry.computeBoundingSphere()
 
   const preset = presetFor(entry.category)
   const material = new THREE.MeshStandardMaterial({
@@ -140,22 +166,24 @@ async function loadComponent(entry) {
 
   const isOpenSurface = OPEN_SURFACE_CATEGORIES.has(entry.category)
 
-  const mesh = new THREE.Mesh(geometry, material)
+  mesh.material = material
   mesh.castShadow = !isOpenSurface
   mesh.receiveShadow = !isOpenSurface
   // Baffles sit inside the tank shell. Drawing them before every translucent
   // hull keeps them from being culled away by the tank's own depth pass.
   mesh.renderOrder = isOpenSurface ? -1 : 0
-  modelRoot.add(mesh)
-
-  const center = new THREE.Vector3()
-  geometry.boundingBox.getCenter(center)
+  // Centre in CPACS coordinates, taken before the object joins the rotated
+  // modelRoot.
+  object.updateMatrixWorld(true)
+  const center = new THREE.Box3().setFromObject(object).getCenter(new THREE.Vector3())
+  modelRoot.add(object)
 
   if (!groupTransparency.has(entry.category)) {
     groupTransparency.set(entry.category, 1 - (entry.opacity ?? 1))
   }
 
   components.set(entry.uid, {
+    object,
     mesh,
     entry,
     visible: true,
