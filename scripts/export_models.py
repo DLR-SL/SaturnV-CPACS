@@ -72,6 +72,13 @@ CATEGORIES: dict[str, dict] = {
     # Seat modules of decks (the Apollo crew couches). Deck components are
     # CTiglRelativelyPositionedComponents and register with the UID manager.
     "seatModule": {"xpath": "//decks/deck/seatModules/seatModule", "opacity": 1.0, "color": None},
+    # Walls of fuselage structures, e.g. the crossbeam of the S-II thrust cone.
+    # Like baffles they are wallSegments and open surfaces.
+    "fuselageWall": {
+        "xpath": "//fuselages/fuselage/structure/walls/wallSegments/wallSegment",
+        "opacity": 1.0,
+        "color": None,
+    },
 }
 
 
@@ -87,11 +94,11 @@ def discover_uids(cpacs_file: Path) -> list[dict]:
                 # register the component and it cannot be exported.
                 print(f"  WARNING: <{node.tag}> without uID skipped ({category})")
                 continue
-            # Nearest enclosing fuelTank, used by the viewer so that a baffle
-            # travels with its tank in the exploded view instead of drifting
-            # out of it.
-            tank = node.xpath("ancestor::fuelTank[1]")
-            parent_uid = tank[0].get("uID") if tank else None
+            # Nearest enclosing fuelTank, else fuselage, used by the viewer so
+            # that a baffle, a fuselage wall or a seat travels with its tank or
+            # fuselage in the exploded view instead of drifting out of it.
+            parent = node.xpath("ancestor::fuelTank[1]") or node.xpath("ancestor::fuselage[1]")
+            parent_uid = parent[0].get("uID") if parent else None
 
             components.append(
                 {
