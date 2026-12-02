@@ -83,13 +83,14 @@ const MATERIAL_PRESETS = {
   wing: { color: 0xd8dce2, metalness: 0.55, roughness: 0.38 },
   enginePylon: { color: 0xb9c0c9, metalness: 0.6, roughness: 0.35 },
   baffle: { color: 0xe0913c, metalness: 0.3, roughness: 0.55 },
-  seatModule: { color: 0xc9b27c, metalness: 0.1, roughness: 0.7 }
+  seatModule: { color: 0xc9b27c, metalness: 0.1, roughness: 0.7 },
+  fuselageWall: { color: 0xb9c0c9, metalness: 0.6, roughness: 0.35 }
 }
 
 // Categories exported as open surfaces rather than closed solids. They get no
 // shadow casting: a zero-thickness sheet inside a translucent tank throws a
 // hard shadow onto the ground that reads as a modelling error.
-const OPEN_SURFACE_CATEGORIES = new Set(['baffle'])
+const OPEN_SURFACE_CATEGORIES = new Set(['baffle', 'fuselageWall'])
 
 const presetFor = (category) => MATERIAL_PRESETS[category] ?? MATERIAL_PRESETS.fuselage
 
