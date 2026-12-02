@@ -100,6 +100,33 @@
             inlet, characteristic length 24.6 in; turbine exhaust enters the thrust
             chamber at area ratio stations 10.45 to 11.40.
             https://www.enginehistory.org/Rockets/RPE08.22/RPE08.22.shtml
+        [20] Goodman, J.R.: Crew Station Aspects of Manned Spacecraft, Volume 1.
+            NASA/TP-2006-213725, October 2006. NTRS 20060051629. Fig. 20 (PDF
+            p. 104) reproduces North American Rockwell ICD MH01-21020-116 Rev. A,
+            PGA-CM Foldable Couch Envelope ("For Information", 2 March 1972;
+            effectivity read as "CM 103 & subs", partly illegible). Couch
+            reference point in boost and entry position Xc 35.000 in,
+            Zc -1.750 in; couch centerlines Yc 0 and +/-24.50 in; back reference
+            plane 4 deg 30 min from the Zc axis; back to seat reference plane
+            85 +/- 2 deg; seat to leg reference plane 78 +/- 5 deg. Marked "do not
+            scale": lengths scaled from Sections A-A and B-B are approximate.
+            https://ntrs.nasa.gov/citations/20060051629
+        [21] North American Rockwell: Apollo Command and Service Module News
+            Reference, 1969. Crew Accommodations, p. 79: backpan 32 by 22 in;
+            three couches clamped together, 280 lb; seat positions 85 deg
+            (launch, orbit, entry, landing), 170 deg and 11 deg.
+            https://web.archive.org/web/2020id_/https://www.hq.nasa.gov/alsj/CSM09_Crew_Accommodations_pp69-82.pdf
+        [22] CSM/LM Spacecraft Operational Data Book, Volume I. SNA-8-D-027(I),
+            Rev 3 (amendment 13 April 1971). Figs. 2-1 to 2-3: CSM structural
+            origin 1000 in below the heat shield main structure; Xc = 0 at
+            Xa = 1000.0 = STA 3756.555 (service module forward end, service
+            module 162.0 in long from Xa 838.0); CSM +Y and +Z opposite to the
+            launch vehicle +Y and +Z; launch vehicle +Z towards Position I.
+            https://www.ibiblio.org/apollo/Documents/CSM_Data_Book_Part_I_Rev_3_Partial.pdf
+        [23] Allen, L.D.; Nussman, D.A.: Apollo Experience Report: Crew Station
+            Integration, Volume I - Crew Station Design and Development.
+            NASA TN D-8178, March 1976. NTRS 19760011098. p. 44: crew couch calf
+            pan 33 cm (13 in), 10th-percentile length.
          ===================================================================== -->
     <header>
         <name>Saturn V</name>
@@ -2281,24 +2308,69 @@
                         <decks>
                             <deck uID="cm_crewDeck">
                                 <name>Command Module Crew Deck</name>
-                                <description>Crew compartment of the command module with the three crew couches [14, 16]. deckType passenger is a stopgap: CPACS offers no deck type for a crew compartment. The transformation is empty because no deck origin is documented.</description>
-                                <transformation />
+                                <description>Crew compartment of the command module with the three crew couches [14, 16]. deckType passenger is a stopgap: CPACS offers no deck type for a crew compartment.
+                                    The deck origin is the CSM structural origin Xc = 0 on the longitudinal axis, Xa 1000.0 = STA 3756.555 (95.4165 m) [22], 0.1959 m above the origin of fuselage cm (STA 3748.84 in this dataset).
+                                    The deck axes are those of the vehicle; the seat modules carry the CM axes Xc, Yc, Zc themselves.
+                                    Caveat: the service module of this dataset is 177.2 in long, the data book gives 162.0 in [22], so the position of the CM shell relative to Xc = 0 is uncertain by several inches.</description>
+                                <transformation>
+                                    <translation>
+                                        <z>0.195897</z>
+                                    </translation>
+                                </transformation>
                                 <deckType>passenger</deckType>
                                 <seatModules>
                                     <seatModule uID="cm_couchLeft">
                                         <name>Commander Couch (Left)</name>
-                                        <description>Left couch, crew position of the commander (CDR) [16].</description>
+                                        <description>Left couch, crew position of the commander (CDR) [16]. Couch reference point at Xc 35.0, Yc -24.5, Zc -1.75 in [20] (STA 3791.555).
+                                            The rotation maps the element axes onto the CM axes: Xc along the vehicle axis, Yc and Zc opposite to the launch vehicle Y and Z [22], launch vehicle +Z towards Position I, between fins A and D of this dataset.
+                                            The left side of the crew lying in the couches is -Yc.</description>
                                         <deckElementUID>apolloCrewCouch</deckElementUID>
+                                        <transformation>
+                                            <rotation>
+                                                <x>90</x>
+                                                <y>-45</y>
+                                                <z>90</z>
+                                            </rotation>
+                                            <translation>
+                                                <x>0.47146</x>
+                                                <y>-0.40860</y>
+                                                <z>0.88900</z>
+                                            </translation>
+                                        </transformation>
                                     </seatModule>
                                     <seatModule uID="cm_couchCenter">
                                         <name>Command Module Pilot Couch (Center)</name>
-                                        <description>Center couch, crew position of the command module pilot (CMP); foldable under the left couch [14, 16].</description>
+                                        <description>Center couch, crew position of the command module pilot (CMP); foldable under the left couch [14, 16]. Couch reference point at Xc 35.0, Yc 0, Zc -1.75 in [20] (STA 3791.555); axes as for cm_couchLeft.</description>
                                         <deckElementUID>apolloCrewCouch</deckElementUID>
+                                        <transformation>
+                                            <rotation>
+                                                <x>90</x>
+                                                <y>-45</y>
+                                                <z>90</z>
+                                            </rotation>
+                                            <translation>
+                                                <x>0.03143</x>
+                                                <y>0.03143</y>
+                                                <z>0.88900</z>
+                                            </translation>
+                                        </transformation>
                                     </seatModule>
                                     <seatModule uID="cm_couchRight">
                                         <name>Lunar Module Pilot Couch (Right)</name>
-                                        <description>Right couch beside the right sidewall, crew position of the lunar module pilot (LMP) [15, 16].</description>
+                                        <description>Right couch beside the right sidewall, crew position of the lunar module pilot (LMP) [15, 16]. Couch reference point at Xc 35.0, Yc +24.5, Zc -1.75 in [20] (STA 3791.555); axes as for cm_couchLeft.</description>
                                         <deckElementUID>apolloCrewCouch</deckElementUID>
+                                        <transformation>
+                                            <rotation>
+                                                <x>90</x>
+                                                <y>-45</y>
+                                                <z>90</z>
+                                            </rotation>
+                                            <translation>
+                                                <x>-0.40860</x>
+                                                <y>0.47146</y>
+                                                <z>0.88900</z>
+                                            </translation>
+                                        </transformation>
                                     </seatModule>
                                 </seatModules>
                             </deck>
@@ -6732,8 +6804,93 @@
             <seatElements>
                 <seatElement uID="apolloCrewCouch">
                     <name>Apollo Crew Couch</name>
-                    <description>Foldable crew couch of the Apollo command module: headrest, backpan, seatpan, legpan and footpan, with restraint harness and load-attenuation struts [14, 16]. No geometry: the sources give neither dimensions nor positions of the couches.</description>
-                    <geometry />
+                    <description>Foldable crew couch of the Apollo command module: headrest, backpan, seatpan, legpan and footpan, with restraint harness and load-attenuation struts [14, 16]. Approximate geometry in the boost and entry position (85 deg seat position [21]), one cuboid per pan; struts, beams, harness and armrests are not modeled.
+                        Element axes are the CM axes: x = Xc (towards the apex), y = Yc, z = Zc (towards the feet); origin at the couch reference point, the intersection of the back and seat reference planes [20]. Each cuboid starts at a joint and runs along its reference plane; its depth lies on the structure side, away from the crewman.
+                        Angles [20]: back reference plane 4.5 deg from the Zc axis, rising towards the head; seat plane 85 deg to the back plane; leg plane 78 deg to the seat plane; footpan about 93 deg to the leg plane (scaled from Section A-A).
+                        Lengths: backpan 32 in by 22 in wide [21]; headrest from 32 to 38.5 in from the reference point, about 18 in wide (scaled from Sections C-C and B-B [20]); seatpan 16.4 in from the reference point to the knee joint (scaled from Section A-A [20]); legpan 13 in [23]; footpan about 8.4 in; legpan and footpan about 13 in wide (scaled from Sections A-A and B-B [20]).
+                        Assumptions: seatpan 22 in wide like the backpan; depth of the pans 5 in (backpan) and 4 in (seatpan), scaled from Section A-A [20], and 3 in for headrest, legpan and footpan. The drawing is marked "do not scale"; scaled values are accurate to about 1 to 2 in.</description>
+                    <geometry representation="physical">
+                        <cuboids>
+                            <!-- headrest -->
+                            <cuboid>
+                                <lengthX>0.1651</lengthX>
+                                <depthY>0.4572</depthY>
+                                <heightZ>0.0762</heightZ>
+                                <transformation>
+                                    <rotation>
+                                        <y>-94.5</y>
+                                    </rotation>
+                                    <translation>
+                                        <x>0.0767</x>
+                                        <y>-0.2286</y>
+                                        <z>-0.9749</z>
+                                    </translation>
+                                </transformation>
+                            </cuboid>
+                            <!-- backpan -->
+                            <cuboid>
+                                <lengthX>0.8128</lengthX>
+                                <depthY>0.5588</depthY>
+                                <heightZ>0.1270</heightZ>
+                                <transformation>
+                                    <rotation>
+                                        <y>-94.5</y>
+                                    </rotation>
+                                    <translation>
+                                        <x>0.0638</x>
+                                        <y>-0.2794</y>
+                                        <z>-0.8103</z>
+                                    </translation>
+                                </transformation>
+                            </cuboid>
+                            <!-- seatpan -->
+                            <cuboid>
+                                <lengthX>0.4166</lengthX>
+                                <depthY>0.5588</depthY>
+                                <heightZ>0.1016</heightZ>
+                                <transformation>
+                                    <rotation>
+                                        <y>0.5</y>
+                                    </rotation>
+                                    <translation>
+                                        <y>-0.2794</y>
+                                    </translation>
+                                </transformation>
+                            </cuboid>
+                            <!-- legpan -->
+                            <cuboid>
+                                <lengthX>0.3302</lengthX>
+                                <depthY>0.3302</depthY>
+                                <heightZ>0.0762</heightZ>
+                                <transformation>
+                                    <rotation>
+                                        <y>-101.5</y>
+                                    </rotation>
+                                    <translation>
+                                        <x>0.4165</x>
+                                        <y>-0.1651</y>
+                                        <z>-0.0036</z>
+                                    </translation>
+                                </transformation>
+                            </cuboid>
+                            <!-- footpan -->
+                            <cuboid>
+                                <lengthX>0.2134</lengthX>
+                                <depthY>0.3302</depthY>
+                                <heightZ>0.0762</heightZ>
+                                <transformation>
+                                    <rotation>
+                                        <y>-8.5</y>
+                                    </rotation>
+                                    <translation>
+                                        <x>0.3507</x>
+                                        <y>-0.1651</y>
+                                        <z>0.3199</z>
+                                    </translation>
+                                </transformation>
+                            </cuboid>
+                        </cuboids>
+                    </geometry>
                     <numberOfSeats>1</numberOfSeats>
                 </seatElement>
             </seatElements>

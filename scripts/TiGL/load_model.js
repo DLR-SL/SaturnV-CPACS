@@ -4,6 +4,7 @@
 //   structure (fuselages / wings) -> drawConfiguration()
 //   fuelTanks (vessels)           -> drawComponentByUID(<fuelTank uID>)
 //   systems   (genericSystems)    -> drawSystems()
+//   decks     (seatModules)       -> drawComponentByUID(<seatModule uID>)
 //
 // drawConfiguration() only covers TIGL_COMPONENT_FUSELAGE/WING/ROTOR/PYLON/
 // NACELLE/EXTERNAL_OBJECT. Tanks (TIGL_COMPONENT_TANK) and genericSystems are
@@ -14,6 +15,7 @@ var CPACS_FILE = "cpacs/saturnV.xml";
 var SHOW_STRUCTURE = true;
 var SHOW_TANKS     = true;
 var SHOW_SYSTEMS   = true;
+var SHOW_DECKS     = true;
 var CLEAR_SCENE    = true;
 
 // Shorten this list to draw only selected tanks. A fuelTank uID automatically
@@ -35,6 +37,13 @@ var GENERIC_SYSTEMS = [
     "engines",
     "s-ic_fuelFeed",
     "s-ic_loxFeed"
+];
+
+// Seat modules of the command module crew deck (Apollo crew couches).
+var SEAT_MODULES = [
+    "cm_couchLeft",
+    "cm_couchCenter",
+    "cm_couchRight"
 ];
 
 function draw(uid) {
@@ -70,6 +79,12 @@ if (SHOW_SYSTEMS) {
         for (var j = 0; j < GENERIC_SYSTEMS.length; j++) {
             draw(GENERIC_SYSTEMS[j]);
         }
+    }
+}
+
+if (SHOW_DECKS) {
+    for (var k = 0; k < SEAT_MODULES.length; k++) {
+        draw(SEAT_MODULES[k]);
     }
 }
 
