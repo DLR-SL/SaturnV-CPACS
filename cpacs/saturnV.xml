@@ -1016,7 +1016,7 @@
                     </ductAssembly>
                     <ductAssembly uID="s-ii_shellCutAssembly">
                         <name>S-II Shell Cut Assembly</name>
-                        <description>Cuts the S-II shell sections open. The LOX and LH2 tanks are excluded because they fill the stage over its full diameter, the S-IC forward skirt and the S-IVB aft interstage assembly because the cutting bodies overshoot into them.</description>
+                        <description>Cuts the S-II shell sections open. The LOX and LH2 tanks are excluded because they fill the stage over its full diameter, the S-IC forward skirt and the S-IVB aft interstage assembly because the cutting bodies overshoot into them. The thrust cone is excluded because it lies inside the cutting body and would be removed completely.</description>
                         <parentUID>s-ii_interstage</parentUID>
                         <transformation />
                         <excludeObjectUIDs>
@@ -1027,6 +1027,7 @@
                             <uID>s-ii_lh2_vessel</uID>
                             <uID>s-ic_forwardSkirt</uID>
                             <uID>s-ivb_aftInterstageAssembly</uID>
+                            <uID>s-ii_thrustCone</uID>
                         </excludeObjectUIDs>
                         <ductUIDs>
                             <uID>s-ii_shellCut_aftSection</uID>
