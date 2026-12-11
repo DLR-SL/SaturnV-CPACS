@@ -127,6 +127,13 @@
             Integration, Volume I - Crew Station Design and Development.
             NASA TN D-8178, March 1976. NTRS 19760011098. p. 44: crew couch calf
             pan 33 cm (13 in), 10th-percentile length.
+        [24] Grimes, P.J.; McTigue, L.D.; Riley, G.F.; Tilden, D.I.: Advancements
+            in Structural Dynamic Technology Resulting from Saturn V Programs,
+            Volume II. NASA CR-1540, The Boeing Company, June 1970. NTRS
+            19700022502. Para. 4.3.3 D and Fig. 4-16 (p. 65-66): S-II thrust
+            structure, a ring stiffened truncated cone with four longerons; the
+            center engine is supported by a tapered, pin-ended crossbeam attached
+            at the base of the cone, its arms running to the outboard engines.
          ===================================================================== -->
     <header>
         <name>Saturn V</name>
@@ -1009,7 +1016,7 @@
                     </ductAssembly>
                     <ductAssembly uID="s-ii_shellCutAssembly">
                         <name>S-II Shell Cut Assembly</name>
-                        <description>Cuts the S-II shell sections open. The LOX and LH2 tanks are excluded because they fill the stage over its full diameter, the S-IC forward skirt and the S-IVB aft interstage assembly because the cutting bodies overshoot into them.</description>
+                        <description>Cuts the S-II shell sections open. The LOX and LH2 tanks are excluded because they fill the stage over its full diameter, the S-IC forward skirt and the S-IVB aft interstage assembly because the cutting bodies overshoot into them. The thrust cone is excluded because it lies inside the cutting body and would be removed completely.</description>
                         <parentUID>s-ii_interstage</parentUID>
                         <transformation />
                         <excludeObjectUIDs>
@@ -1020,6 +1027,7 @@
                             <uID>s-ii_lh2_vessel</uID>
                             <uID>s-ic_forwardSkirt</uID>
                             <uID>s-ivb_aftInterstageAssembly</uID>
+                            <uID>s-ii_thrustCone</uID>
                         </excludeObjectUIDs>
                         <ductUIDs>
                             <uID>s-ii_shellCut_aftSection</uID>
@@ -1387,6 +1395,116 @@
                                 <toElementUID>s-ii_ts_fs_el1</toElementUID>
                             </segment>
                         </segments>
+                    </fuselage>
+                    <fuselage uID="s-ii_thrustCone">
+                        <name>S-II Thrust Cone</name>
+                        <description>Thrust structure of the S-II second stage: a truncated cone of skin, hat-section stringers and ring frames that carries the thrust of the five J-2 engines into the aft skirt [5, 24].
+                            Spans vehicle stations 1676 to 1787, from "bottom of thrust cone" XB 112.00 to "top of thrust cone" XB 223.00 [3] (S-II stage stations, XB 196.00 = STA 1760, so STA = XB + 1564); the lower end reaches 84 in below the aft skirt into the interstage.
+                            Diameter about 18 ft at the lower end and 33 ft, the outside diameter of the airframe, at the upper end [5, MSFC-MAN-503 p. 5-1]; the outboard engines on the 17.5 ft circle sit just inside the lower ring.
+                            The crossbeam that carries the center engine is modeled as the two walls s-ii_thrustCone_crossbeam1 and s-ii_thrustCone_crossbeam2 through the stage axis, their arms running to the outboard engines [24, Fig. 4-16]: crossbeam1 in the plane of engines 1 and 3, crossbeam2 in the plane of engines 2 and 4 (engine azimuth as assumed for j2_s-ii_1).
+                            The crossbeam is tapered and pin-ended at the base of the cone [24]; its depth is not documented and is assumed as 12 in, from the lower end of the cone at STA 1676 to STA 1688, so the walls are of constant depth and reach out to the cone.
+                            The structural mount s-ii_centerEngineMount is the intersection line of the two crossbeam walls on the stage axis; blockedDOF 111 means x, y and z blocked, since the schema does not yet specify a coding.
+                            The four pairs of thrust longerons at the outboard engines [5] and the ring frames are not modeled because their positions are not documented, so the outboard engines have no structural mount.
+                        </description>
+                        <parentUID>s-ii_thrustStructure</parentUID>
+                        <transformation>
+                            <rotation>
+                                <y>-90</y>
+                            </rotation>
+                            <translation>
+                                <z>-2.1336</z>
+                            </translation>
+                        </transformation>
+                        <sections>
+                            <section uID="s-ii_tc_aftSection">
+                                <name>S-II Thrust Cone Aft Section</name>
+                                <description>Lower end of the thrust cone, STA 1676 (XB 112.00) [3], diameter about 18 ft [5].</description>
+                                <transformation />
+                                <elements>
+                                    <element uID="s-ii_tc_as_el1">
+                                        <name>S-II Thrust Cone Aft Profile</name>
+                                        <profileUID>circularProfile</profileUID>
+                                        <transformation>
+                                            <scaling>
+                                                <y>5.4864</y>
+                                                <z>5.4864</z>
+                                            </scaling>
+                                        </transformation>
+                                    </element>
+                                </elements>
+                            </section>
+                            <section uID="s-ii_tc_forwardSection">
+                                <name>S-II Thrust Cone Forward Section</name>
+                                <description>Upper end of the thrust cone, STA 1787 (XB 223.00) [3], diameter 33 ft [5].</description>
+                                <transformation>
+                                    <translation>
+                                        <x>2.8194</x>
+                                    </translation>
+                                </transformation>
+                                <elements>
+                                    <element uID="s-ii_tc_fs_el1">
+                                        <name>S-II Thrust Cone Forward Profile</name>
+                                        <profileUID>circularProfile</profileUID>
+                                        <transformation>
+                                            <scaling>
+                                                <y>10.0584</y>
+                                                <z>10.0584</z>
+                                            </scaling>
+                                        </transformation>
+                                    </element>
+                                </elements>
+                            </section>
+                        </sections>
+                        <segments>
+                            <segment uID="s-ii_tc_segment">
+                                <name>S-II Thrust Cone Segment</name>
+                                <fromElementUID>s-ii_tc_as_el1</fromElementUID>
+                                <toElementUID>s-ii_tc_fs_el1</toElementUID>
+                            </segment>
+                        </segments>
+                        <structure>
+                            <walls>
+                                <!-- Fuselage coordinates: x along the stage axis (up), y = global y, z = -global x -->
+                                <wallPositions>
+                                    <wallPosition uID="s-ii_thrustCone_crossbeam_posLower">
+                                        <x>0</x>
+                                        <y>0</y>
+                                        <z>0</z>
+                                    </wallPosition>
+                                    <wallPosition uID="s-ii_thrustCone_crossbeam_posUpper">
+                                        <x>0.3048</x>
+                                        <y>0</y>
+                                        <z>0</z>
+                                    </wallPosition>
+                                </wallPositions>
+                                <wallSegments>
+                                    <wallSegment uID="s-ii_thrustCone_crossbeam1">
+                                        <phi>0</phi>
+                                        <doubleSidedExtrusion>true</doubleSidedExtrusion>
+                                        <wallPositionUIDs>
+                                            <wallPositionUID>s-ii_thrustCone_crossbeam_posLower</wallPositionUID>
+                                            <wallPositionUID>s-ii_thrustCone_crossbeam_posUpper</wallPositionUID>
+                                        </wallPositionUIDs>
+                                    </wallSegment>
+                                    <wallSegment uID="s-ii_thrustCone_crossbeam2">
+                                        <phi>90</phi>
+                                        <doubleSidedExtrusion>true</doubleSidedExtrusion>
+                                        <wallPositionUIDs>
+                                            <wallPositionUID>s-ii_thrustCone_crossbeam_posLower</wallPositionUID>
+                                            <wallPositionUID>s-ii_thrustCone_crossbeam_posUpper</wallPositionUID>
+                                        </wallPositionUIDs>
+                                    </wallSegment>
+                                </wallSegments>
+                            </walls>
+                            <fuselageStructuralMounts>
+                                <fuselageStructuralMount uID="s-ii_centerEngineMount">
+                                    <blockedDOF>111</blockedDOF>
+                                    <takeOnlyEndPoints>false</takeOnlyEndPoints>
+                                    <fromStructureUID>s-ii_thrustCone_crossbeam1</fromStructureUID>
+                                    <toStructureUID>s-ii_thrustCone_crossbeam2</toStructureUID>
+                                </fuselageStructuralMount>
+                            </fuselageStructuralMounts>
+                        </structure>
                     </fuselage>
                     <fuselage uID="s-ii_forwardSkirt">
                         <name>S-II Forward Skirt</name>
@@ -4897,7 +5015,7 @@
                                 </component>
                                 <component uID="j2_s-ii_5">
                                     <name>J-2 Engine 5 (S-II Center)</name>
-                                    <description>Fixed center J-2 engine of the S-II engine cluster, mounted on the stage centerline [5].</description>
+                                    <description>Fixed center J-2 engine of the S-II engine cluster, mounted on the stage centerline [5] at the junction of the crossbeam of the thrust cone [24]; attached through the structural mount s-ii_centerEngineMount of s-ii_thrustCone.</description>
                                     <parentUID>s-ii_thrustStructure</parentUID>
                                     <transformation>
                                         <translation>
@@ -4907,6 +5025,9 @@
                                         </translation>
                                     </transformation>
                                     <systemElementUID>j2_engine</systemElementUID>
+                                    <structuralMountUIDs>
+                                        <uID>s-ii_centerEngineMount</uID>
+                                    </structuralMountUIDs>
                                 </component>
                             </components>
                         </genericSystem>
