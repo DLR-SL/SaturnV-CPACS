@@ -21,12 +21,12 @@ var CLEAR_SCENE    = true;
 // Shorten this list to draw only selected tanks. A fuelTank uID automatically
 // draws all vessels belonging to it.
 var FUEL_TANKS = [
-    "s-ic_fuelTank",
-    "s-ic_oxidizer",
+    "s-ic_rp1",
+    "s-ic_lox",
     "s-ii_lh2",
-    "s-ii_oxidizer",
+    "s-ii_lox",
     "s-ivb_lh2",
-    "s-ivb_oxidizer"
+    "s-ivb_lox"
 ];
 
 // Alternative to drawSystems(): set USE_DRAW_SYSTEMS = false and adjust the
